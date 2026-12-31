@@ -13,3 +13,10 @@ mappings.json
 # IDE
 .vscode/
 .idea/
+
+# PyInstaller Build
+dist/
+build/
+*.zip
+*.spec
+*.icns
