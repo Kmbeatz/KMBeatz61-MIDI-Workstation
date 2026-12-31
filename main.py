@@ -835,7 +835,7 @@ class MidiKeyboard3D:
         self.current_prog = [{"label": "C Min9", "root": 0, "notes": list((36, 48, 51, 55, 58, 62)), "beats": 4.0}]
         self.bass_prog = [{"notes": list((36,)), "beats": 4.0}]
         self.lead_prog = [{"notes": list((72,)), "beats": 4.0}]
-        self.ai_vibe_text = "AI Bereit"
+        self.ai_vibe_text = "AI Ready"
         self.ai_status_text = "C Min9"
 
         self.active_notes = set()
@@ -868,8 +868,8 @@ class MidiKeyboard3D:
         # Top-Buttons: Oktave -/+, Map/Unmap, Zoom -/+, Pin
         self.oct_down_rect = pygame.Rect(962, 20, 58, 34)
         self.oct_up_rect = pygame.Rect(1024, 20, 58, 34)
-        self.map_btn_rect = pygame.Rect(1088, 20, 114, 34)
-        self.unmap_btn_rect = pygame.Rect(1206, 20, 82, 34)
+        self.map_btn_rect = pygame.Rect(1086, 20, 82, 34)
+        self.unmap_btn_rect = pygame.Rect(1172, 20, 64, 34)
         self.mini_btn_rect = pygame.Rect(1294, 20, 62, 34)
         self.pin_rect = pygame.Rect(1360, 20, 124, 34)
         self.resize_grip_rect = pygame.Rect(self.W - 34, self.H - 34, 28, 28)
@@ -913,6 +913,8 @@ class MidiKeyboard3D:
         self.groove_btn_rect = pygame.Rect(988, 66, 178, 34)
         self.bpm_down_rect = pygame.Rect(1172, 66, 58, 34)
         self.bpm_up_rect = pygame.Rect(1234, 66, 58, 34)
+        self.lang = "EN"
+        self.lang_btn_rect = pygame.Rect(1240, 20, 50, 34)
         self.theme_btn_rect = pygame.Rect(1298, 66, 118, 34)
         self.rand_theme_rect = pygame.Rect(1420, 66, 64, 34)
         self._load_mappings()
@@ -1163,13 +1165,13 @@ class MidiKeyboard3D:
         self.mapped_chords[semi] = {"label": self.selected_chord_name, "notes": notes}
         self.map_learn_mode = False
         self._save_mappings()
-        self.ai_vibe_text = f"Saved -> Taste {KEY_LABELS.get(semi, semi)}"
+        self.ai_vibe_text = f"Saved -> Key {KEY_LABELS.get(semi, semi)}" if self.lang == "EN" else f"Saved -> Taste {KEY_LABELS.get(semi, semi)}"
 
     def clear_all_mappings(self):
         self.mapped_chords.clear()
         self.map_learn_mode = False
         self._save_mappings()
-        self.ai_vibe_text = "Alle Tasten-Chords geloescht"
+        self.ai_vibe_text = "All key chords cleared" if self.lang == "EN" else "Alle Tasten-Chords geloescht"
 
     def note_on(self, semi):
         if self.map_learn_mode:
@@ -1352,9 +1354,10 @@ class MidiKeyboard3D:
         pygame.draw.rect(s, acc2, disp, 2, border_radius=8)
         pygame.draw.circle(s, self.theme["led"] if self.midi_ok else (240, 80, 80), (278, 37), 5)
         bpm_lbl = f"BPM:{self.bpm} (MASTER)"
-        s.blit(self.font_ui.render(f"OKT:C{self.octave}-B{self.octave+3} | VEL:{self.velocity} | {bpm_lbl}", True, acc), (292, 29))
+        oct_lbl = "OCT" if self.lang == "EN" else "OKT"
+        s.blit(self.font_ui.render(f"{oct_lbl}:C{self.octave}-B{self.octave+3} | VEL:{self.velocity} | {bpm_lbl}", True, acc), (292, 29))
         if self.map_learn_mode:
-            live_str = "TASTE DRUECKEN!"
+            live_str = "PRESS A KEY!" if self.lang == "EN" else "TASTE DRUECKEN!"
             lcol = (255, 200, 90)
         elif self.live_chord_label != "---":
             live_str = f"LIVE CHORD: {self.live_chord_label}"
@@ -1364,11 +1367,13 @@ class MidiKeyboard3D:
             lcol = (175, 185, 200)
         s.blit(self.font_ui.render(live_str, True, lcol), (615, 29))
 
+        is_en = (self.lang == "EN")
         for r, txt, col in (
-            (self.oct_down_rect, "OKT -", (48, 53, 64)),
-            (self.oct_up_rect, "OKT +", (48, 53, 64)),
-            (self.map_btn_rect, "ZIEL-TASTE..." if self.map_learn_mode else "MAP CHORD", (215, 115, 35) if self.map_learn_mode else (52, 88, 145)),
-            (self.unmap_btn_rect, "UNMAP ALL", (95, 45, 52) if self.mapped_chords else (42, 46, 55)),
+            (self.oct_down_rect, "OCT -" if is_en else "OKT -", (48, 53, 64)),
+            (self.oct_up_rect, "OCT +" if is_en else "OKT +", (48, 53, 64)),
+            (self.map_btn_rect, ("PRESS KEY..." if is_en else "ZIEL-TASTE...") if self.map_learn_mode else "MAP", (215, 115, 35) if self.map_learn_mode else (52, 88, 145)),
+            (self.unmap_btn_rect, "CLEAR" if is_en else "UNMAP", (95, 45, 52) if self.mapped_chords else (42, 46, 55)),
+            (self.lang_btn_rect, self.lang, (48, 95, 145)),
         ):
             pygame.draw.rect(s, col, r, border_radius=7)
             pygame.draw.rect(s, (105, 118, 138), r, 1, border_radius=7)
@@ -1383,13 +1388,14 @@ class MidiKeyboard3D:
 
         pygame.draw.rect(s, (40, 135, 95) if self.pinned else (52, 56, 66), self.pin_rect, border_radius=7)
         pygame.draw.rect(s, (110, 220, 165) if self.pinned else (90, 96, 110), self.pin_rect, 1, border_radius=7)
-        pt = self.font_ui.render("PIN: ANGEHEFTET" if self.pinned else "PIN: ANHEFTEN", True, (245, 250, 255))
+        pin_txt = ("PIN: ON TOP" if self.pinned else "PIN: FLOAT") if is_en else ("PIN: ANGEHEFTET" if self.pinned else "PIN: ANHEFTEN")
+        pt = self.font_ui.render(pin_txt, True, (245, 250, 255))
         s.blit(pt, (self.pin_rect.centerx - pt.get_width() // 2, self.pin_rect.centery - pt.get_height() // 2))
 
         sc_name = self.scale_names[self.scale_idx]
         for r, txt, col in (
             (self.scale_btn_rect, f"SCALE: {sc_name}", (45, 85, 140)),
-            (self.lock_btn_rect, "LOCK: AN" if self.scale_lock else "LOCK: AUS", (40, 145, 95) if self.scale_lock else (45, 49, 58)),
+            (self.lock_btn_rect, ("LOCK: ON" if self.scale_lock else "LOCK: OFF") if is_en else ("LOCK: AN" if self.scale_lock else "LOCK: AUS"), (40, 145, 95) if self.scale_lock else (45, 49, 58)),
             (self.arp_btn_rect, f"ARP: {self.arp_modes[self.arp_idx]}", (145, 75, 45) if self.arp_idx > 0 else (45, 49, 58)),
             (self.inv_down_rect, "INV-", (45, 49, 58)),
             (self.inv_up_rect, f"INV+{self.inversion}", (45, 49, 58)),
@@ -1483,7 +1489,7 @@ class MidiKeyboard3D:
         pygame.draw.rect(s, (215, 150, 255), self.ai_btn_rect, 2, border_radius=8)
         s.blit(self.font_ui.render("AI CHORD GURU", True, (255, 245, 255)), (self.ai_btn_rect.x + 22, self.ai_btn_rect.y + 12))
         s.blit(self.font_key.render(self.ai_vibe_text[:21], True, (230, 200, 255)), (self.ai_btn_rect.x + 12, self.ai_btn_rect.y + 38))
-        s.blit(self.font_key.render("Klick = AI Idee", True, (195, 165, 235)), (self.ai_btn_rect.x + 34, self.ai_btn_rect.y + 60))
+        s.blit(self.font_key.render("Click = AI Idea" if is_en else "Klick = AI Idee", True, (195, 165, 235)), (self.ai_btn_rect.x + 30, self.ai_btn_rect.y + 60))
 
         # 3 Drag-and-Drop Boxen rechts
         for rect, title, col, border in (
@@ -1631,7 +1637,7 @@ class MidiKeyboard3D:
                         self.note_off(semi)
                         del self.mapped_chords[semi]
                         self._save_mappings()
-                        self.ai_vibe_text = "Taste wieder freigegeben"
+                        self.ai_vibe_text = "Key mapping cleared" if self.lang == "EN" else "Taste wieder freigegeben"
                 elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                     if self.mini_mode:
                         self._mini_dragging = True
@@ -1661,6 +1667,9 @@ class MidiKeyboard3D:
                     elif self.unmap_btn_rect.collidepoint(pos):
                         self.all_notes_off()
                         self.clear_all_mappings()
+                    elif self.lang_btn_rect.collidepoint(pos):
+                        self.lang = "DE" if self.lang == "EN" else "EN"
+                        self.ai_vibe_text = "AI Ready" if self.lang == "EN" else "AI Bereit"
                     elif self.resize_grip_rect.inflate(12, 12).collidepoint(pos):
                         self.resizing_corner = True
 

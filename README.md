@@ -1,35 +1,39 @@
 # 🎹 KM61 Midi Keyboard — 3D MIDI Studio Workstation
 
-Ein virtuelles 3D-MIDI-Keyboard und Studio-Tool für **macOS**, entwickelt mit Python, Pygame und Mido. Perfekt zum Einspielen von Akkorden, Melodien, Drum-Patterns und zum direkten Drag-and-Drop von MIDI-Dateien in DAWs wie **FL Studio**, **Logic Pro** oder **Ableton Live**.
+> **Direct Download for macOS:** Download the standalone app (`KM61-Midi-Keyboard-macOS.zip`) from **[Releases](https://github.com)**, unzip it, and open **`KM61 Midi Keyboard.app`** via **Right-Click → Open** on first launch.
+
+A virtual 3D MIDI keyboard and studio workstation for **macOS** (with **English / German** UI toggle built-in), built with Python, Pygame, and Mido. Designed for playing chords, melodies, drum patterns, and dragging generated MIDI progressions directly into DAWs like **FL Studio**, **Logic Pro**, or **Ableton Live**.
 
 ## ✨ Features
 
-* **Virtueller MIDI-Port & Clock-Sync:** Erstellt automatisch einen virtuellen MIDI-Port (`Mac 3D MIDI Keyboard`) und sendet Master-MIDI-Clock-Signale an deine DAW.
-* **AI Chord Guru & Genre-Presets:** Generiert Akkordfolgen, Basslines und Lead-Melodien für *G-Funk, Westcoast, Boom Bap, Trap, R&B, Drill, Afrobeats, Türkisch* und *Arabisch*.
-* **MIDI Drag-and-Drop (macOS):** Ziehe generierte **Chords**, **Basslines** oder **Lead-Melodien** direkt per Maus aus dem Fenster in deine DAW.
-* **Scale-Lock & Arpeggiator:** Spiele immer in der richtigen Tonart (*Minor, Dorian, Phrygian, Hijaz, Kürdi* u.v.m.) oder nutze integrierte Arpeggiator-Modi inklusive Trap-Triplets (`1/16T`).
-* **Chord-Mapping & Live-Erkennung:** Binde beliebige Akkorde auf einzelne Tastaturtasten (`MAP CHORD`).
-* **8 MPC Drum-Pads & 6 Studio-Knobs:** Sende MIDI-CC-Befehle (`Cutoff`, `Resonance`, `Reverb`, `Chorus`) sowie `Strum`- und `Humanize`-Werte.
+* **Bilingual Interface (`EN` / `DE`):** Switch seamlessly between English and German directly inside the top toolbar.
+* **Virtual MIDI Port & Master Clock Sync:** Automatically creates a virtual MIDI output (`Mac 3D MIDI Keyboard`) and sends 24 PPQN master MIDI clock signals to your DAW.
+* **AI Chord Guru & Genre Presets:** Generates chord progressions, basslines, and lead melodies for *G-Funk, Westcoast, Boom Bap, Trap, R&B, Drill, Afrobeats, Turkish,* and *Arabic*.
+* **Native MIDI Drag-and-Drop (macOS):** Drag generated **Chords**, **Basslines**, or **Lead Melodies** straight from the app window into your DAW timeline.
+* **Scale-Lock & Arpeggiator:** Stay locked in key (*Minor, Dorian, Phrygian, Hijaz, Kürdi*, etc.) or use built-in arpeggiator modes including Trap triplets (`1/16T`).
+* **Custom Chord Mapping & Live Detection:** Bind any chord to individual keyboard keys (`MAP`) with persistent storage and real-time chord name recognition.
+* **8 MPC Drum Pads & 6 Studio Knobs:** Send MIDI CC messages (`Cutoff`, `Resonance`, `Reverb`, `Chorus`) plus real-time `Strum` and `Humanize` controls.
+* **Always-on-Top & Floating Mini-Mode:** Pin the keyboard above your DAW (`PIN`) or collapse it into a floating widget (`MINI`).
 
-## 🚀 Installation & Start
+## 🚀 Run from Source
 
 ```bash
-git clone https://github.com/Kmbeatz/KMBeatz61-MIDI-Workstation.git
+git clone https://github.com
 cd KMBeatz61-MIDI-Workstation
 pip install -r requirements.txt
 python3 main.py
 ```
 
-## 🎹 Tastatur-Steuerung
+## 🎹 Keyboard Controls
 
-| Taste | Funktion |
+| Key | Action |
 | :--- | :--- |
-| **Y – -** / **Q – +** | Klaviatur spielen (2 Oktaven + schwarze Tasten auf `2, 3, 5, 6, 7, 9, 0`) |
-| **Pfeil Links / Rechts** | Oktave wechseln (`C1` – `C6`) |
-| **Pfeil Hoch / Runter** | Anschlagstärke (Velocity) anpassen |
-| **Leertaste (Space)** | Sustain-Pedal halten |
-| **ESC** | Panic-Button (Alle hängenden MIDI-Noten stoppen) |
-| **Rechtsklick auf Taste** | Belegten Akkord von einer Taste löschen |
+| **Y – -** / **Q – +** | Play notes (2 octaves + black keys on `2, 3, 5, 6, 7, 9, 0`) |
+| **Left / Right Arrow** | Shift octave (`C1` – `C6`) |
+| **Up / Down Arrow** | Adjust note velocity |
+| **Spacebar** | Hold sustain pedal (CC 64) |
+| **ESC** | Panic button (Stop all active MIDI notes & reset pitch) |
+| **Right-Click on Key** | Clear mapped chord from a key |
 
-## 📄 Lizenz
-MIT-Lizenz — siehe [LICENSE](LICENSE).
+## 📄 License
+MIT License — see [LICENSE](LICENSE) for details.
