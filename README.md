@@ -1,5 +1,8 @@
 # 🎹 KM61 Midi Keyboard — 3D MIDI Studio Workstation
 
+<img width="1347" height="630" alt="Bildschirmfoto 2026-12-31 um 15 40 43" src="https://github.com/user-attachments/assets/3fbdea0b-2716-4374-9c56-3575ae20794a" />
+
+
 Ein virtuelles 3D-MIDI-Keyboard und Studio-Tool für **macOS**, entwickelt mit Python, Pygame und Mido. Perfekt zum Einspielen von Akkorden, Melodien, Drum-Patterns und zum direkten Drag-and-Drop von MIDI-Dateien in DAWs wie **FL Studio**, **Logic Pro** oder **Ableton Live**.
 
 ## ✨ Features
