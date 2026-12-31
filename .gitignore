@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# macOS & User Data
+.DS_Store
+mappings.json
+
+# IDE
+.vscode/
+.idea/
