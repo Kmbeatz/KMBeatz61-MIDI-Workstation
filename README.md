@@ -1,5 +1,7 @@
 # 🎹 KM61 Midi Keyboard — 3D MIDI Studio Workstation
 
+[![YouTube](https://shields.io)](https://www.youtube.com/Duisburg55)
+
 > **Direct Download for macOS:** Download the standalone app (`KM61-Midi-Keyboard-macOS.zip`) from **[Releases](https://github.com)**, unzip it, and open **`KM61 Midi Keyboard.app`** via **Right-Click → Open** on first launch.
 
 A virtual 3D MIDI keyboard and studio workstation for **macOS** (with **English / German** UI toggle built-in), built with Python, Pygame, and Mido. Designed for playing chords, melodies, drum patterns, and dragging generated MIDI progressions directly into DAWs like **FL Studio**, **Logic Pro**, or **Ableton Live**.
@@ -34,6 +36,13 @@ python3 main.py
 | **Spacebar** | Hold sustain pedal (CC 64) |
 | **ESC** | Panic button (Stop all active MIDI notes & reset pitch) |
 | **Right-Click on Key** | Clear mapped chord from a key |
+
+
+---
+
+## 🎬 Creator & Links
+
+* **YouTube:** [KMBeatz (@Duisburg55)](https://www.youtube.com/Duisburg55)
 
 ## 📄 License
 MIT License — see [LICENSE](LICENSE) for details.
